@@ -28,4 +28,4 @@ image(1:28, 1:28, matrix(x_test[5,], nrow=28)[ , 28:1],
     col = gray(seq(0, 1, 0.05)), xlab = "", ylab="")
 t_test[5]
 ```
-이 패키지의 image 함수를 사용하면 숫자 데이터를 plot으로 나타낼 수도 있다.
+image 함수를 사용하면 mnist숫자 데이터를 plot으로 나타낼 수도 있다.
