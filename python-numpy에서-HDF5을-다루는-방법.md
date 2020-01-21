@@ -10,6 +10,8 @@ class TwoLayerNet:
         self.params['b1'] = np.zeros(hidden_size)
         self.params['W2'] = weight_init_std * np.random.randn(hidden_size, output_size)
         self.params['b2'] = np.zeros(output_size)
+
+net = TwoLayerNet(input_size=784, hidden_size=100, output_size=10)
 ```
 
 ## 저장하기
