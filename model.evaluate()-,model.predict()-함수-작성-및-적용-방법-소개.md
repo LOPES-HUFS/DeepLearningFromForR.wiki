@@ -1,4 +1,4 @@
-[model.R](model.R)에 `model.evaluate()` ,`model.predict()` 함수를 작성했습니다. 아래와 같이 작동합니다.
+[model.R](https://github.com/LOPES-HUFS/DeepLearningFromForR/blob/master/model.R)에 `model.evaluate()` ,`model.predict()` 함수를 작성했습니다. 아래와 같이 작동합니다.
 아래와 같이 model.forward를 만들어
 
 ```R
