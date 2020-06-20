@@ -27,3 +27,6 @@
 test acc:0.9943
 Saved Network Parameters!
 ```
+
+그리고 세미나 중 논란이 되었던 loss 값 그래프
+![20 에폭을 학습한 후 loss](https://github.com/LOPES-HUFS/DeepLearningFromForR/blob/master/images/deep_convnet_loss.png?raw=true)
