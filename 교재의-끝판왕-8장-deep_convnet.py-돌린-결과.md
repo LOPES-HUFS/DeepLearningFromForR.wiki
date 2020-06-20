@@ -30,3 +30,42 @@ Saved Network Parameters!
 
 그리고 세미나 중 논란이 되었던 loss 값 그래프
 ![20 에폭을 학습한 후 loss](https://github.com/LOPES-HUFS/DeepLearningFromForR/blob/master/images/deep_convnet_loss.png?raw=true)
+
+자료 보존 차원에서 윗 그래프 그리는데 사용한 R 코드.
+
+```R
+> library(tidyverse)
+─ Attaching packages ─────────────────────────────────────────────────────────── tidyverse 1.3.0 ─
+✔ ggplot2 3.3.0     ✔ purrr   0.3.4
+✔ tibble  3.0.1     ✔ dplyr   1.0.0
+✔ tidyr   1.1.0     ✔ stringr 1.4.0
+✔ readr   1.3.1     ✔ forcats 0.5.0
+─ Conflicts ───────────────────────────────────────────────────────────── tidyverse_conflicts() ─
+✖ dplyr::filter() masks stats::filter()
+✖ dplyr::lag()    masks stats::lag()
+> loss <- read_csv(file="deep_convnet_loss.csv", col_names=FALSE)
+Parsed with column specification:
+cols(
+  X1 = col_double()
+)
+> loss
+# A tibble: 12,000 x 1
+      X1
+   <dbl>
+ 1  2.29
+ 2  2.29
+ 3  2.32
+ 4  2.28
+ 5  2.27
+ 6  2.28
+ 7  2.30
+ 8  2.27
+ 9  2.26
+10  2.27
+# … with 11,990 more rows
+> mean(loss$X1)
+[1] 0.9099704
+> median(loss$X1)
+[1] 0.8918075
+> plot(loss$X1, type="l")
+```
