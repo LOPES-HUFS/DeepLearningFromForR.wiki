@@ -285,7 +285,7 @@ gradient_test <- function(model.forward, network, x, t) {
 train_loss_list <- data.frame(loss_value = 0)
 ```
 
-1에폭 정도 학습을 진행합니다. 
+학습 과정을 함수로 구현합니다. 
 
 ```{r}
 model.evaluate <- function(model, network, x, t){
@@ -330,7 +330,7 @@ model.train <- function(train_x,train_t, test_x, test_t, batch_size, iters_num, 
 }
 ```
 
-성능을 평가합니다. 
+20에폭을 훈련시켜 성능을 평가합니다. 
 
 ```{r}
 model.train(train_x = x_train_normalize,train_t = t_train_onehotlabel,x_test_normalize,t_test_onehotlabel,batch_size = 100,iters_num = 12000,optimizer_name = "adam",debug = TRUE)
