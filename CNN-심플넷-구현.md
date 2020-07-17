@@ -182,20 +182,12 @@ pooling.backward <- function(pool_forward,dout,pool_h,pool_w,stride,pad){
 
 
 flatten.forward <- function(x){
-  n <- dim(x)[4]
-  c <- dim(x)[3]
-  h <- dim(x)[2]
-  w <- dim(x)[1]
-  out <- matrix(0, nrow = n, ncol = h*w*c)
   mask <- dim(x)
-  for(i in 1:n){
-    data <- x[,,,i]
-    temp <- matrix(data, nrow = 1, ncol = h*w*c)
-    out[i,] <- temp
-  }
+  out <- t(matrix(x,nrow=dim(x)[1]*dim(x)[2]*dim(x)[3],ncol=dim(x)[4]))
   return(list(out = out , mask = mask))
-  
-}
+ }
+
+
 flatten.backward <- function(flatten_forward,dout){
   temp_out <- array(t(dout), dim = flatten_forward$mask)
   return(aperm(temp_out, c(2, 1, 3, 4)))
