@@ -139,8 +139,8 @@ model.train <- function(train_x,train_t, test_x, test_t, batch_size, iters_num, 
     
     if(debug){
       if(i %% iter_per_epoch == 0){
-        train_acc <- rbind(train_acc ,model.evaluate(model.forward_test, network, train_x, train_t))
-        test_acc <- rbind(test_acc, model.evaluate(model.forward_test, network, test_x, test_t))
+        train_acc <- rbind(train_acc ,model.evaluate(model.forward, network, train_x, train_t))
+        test_acc <- rbind(test_acc, model.evaluate(model.forward, network, test_x, test_t))
         train_loss_list <- rbind(train_loss_list,loss(model.forward=model.forward, network = network, x_batch, t_batch)$loss)
       }
     }
