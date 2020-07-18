@@ -27,12 +27,6 @@ init(TRUE)
 이제 학습할 파라미터를 만들어 줍니다. 파라미터의 개수는 총 6개로 W1~W3, b1~b3 입니다. 아래의 코드를 통해 각 파라미터를 만들 수 있습니다. 
 
 ```{r}
-make_parameter <- function(input_dim,filter_size,filter_num,pad,stride,hidden_size,output_size){
-  return(list(input_dim=input_dim,filter_size=filter_size,filter_num=filter_num,
-              pad=pad,stride=stride,hidden_size=hidden_size,output_size=output_size,
-              weight_init_std=0.01))
-}
-
 simple_net_params <- function(params){
   input_size <- params[["input_dim"]][1]
   conv_output_size <- (input_size - params[["filter_size"]] + 2*params[["pad"]]) / params[["stride"]] + 1
@@ -50,7 +44,9 @@ simple_net_params <- function(params){
   return(network)
 }
 
-params <- make_parameter(c(28,28,1),5,30,0,1,100,10)
+params <- list(input_dim=c(28,28,1),filter_size=5,filter_num=30,
+              pad=0,stride=1,hidden_size=100,output_size=10,
+              weight_init_std=0.01)
 network <- simple_net_params(params = params)  
 
 ```
