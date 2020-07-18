@@ -113,7 +113,8 @@ model.evaluate <- function(model, network, x, t){
   temp <- model(network, x)
   y <- max.col(temp$x)
   t <- max.col(t)
-  accuracy <- ifelse(NROW(dim(x))==2,sum(ifelse(y == t,1,0)) / dim(x)[1], sum(ifelse(y == t,1,0)) / dim(x)[4]
+  accuracy <- ifelse(NROW(dim(x))==2,sum(ifelse(y == t,1,0)) / dim(x)[1], 
+sum(ifelse(y == t,1,0)) / dim(x)[4])
   return(accuracy)
 }
 
