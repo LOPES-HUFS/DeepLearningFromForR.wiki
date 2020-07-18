@@ -122,12 +122,12 @@ sum(ifelse(y == t,1,0)) / dim(x)[4])
 model.train <- function(train_x,train_t, test_x, test_t, batch_size, iters_num, optimizer_name, debug=FALSE){
   train_size <- dim(train_x)[4]
   iter_per_epoch <- max(train_size / batch_size)
-  
+  len <- iter_per_epoch*iters_num
   params <- list(input_dim=c(28,28,1),filter_size=5,filter_num=30,
                          pad=0,stride=1,hidden_size=100,output_size=10,
                          weight_init_std=0.01)
   network <- simple_net_params(params = params)  
-  for(i in 1:iters_num){
+  for(i in 1:len){
     batch_mask <- sample(train_size ,batch_size)
     x_batch <- train_x[,,,batch_mask]
     x_batch <- array(x_batch,c(28,28,1,100))
@@ -153,5 +153,5 @@ model.train <- function(train_x,train_t, test_x, test_t, batch_size, iters_num, 
 5에폭을 훈련시켜 성능을 평가합니다. 
 
 ```{r}
-model_5epoch <- model.train(train_x = x_train_normalize,train_t = t_train_onehotlabel,x_test_normalize,t_test_onehotlabel,batch_size = 100,iters_num = 3000,optimizer_name = "adam",debug = TRUE)
+model_5epoch <- model.train(train_x = x_train_normalize,train_t = t_train_onehotlabel,x_test_normalize,t_test_onehotlabel,batch_size = 100,iters_num = 5,optimizer_name = "adam",debug = TRUE)
 ```
