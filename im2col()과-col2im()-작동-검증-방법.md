@@ -196,6 +196,21 @@ R에서 같은 모양을 만들기 위해서는 위와 같이 노가다로 2차�
 
 ## R에서 검증하는 새로운 방법
 
+### 파이썬에서 더미 자료를 만들어서 `im2col()`를 적용한 결괏값을 저장하는 법
+
+```python
+test = np.arange(100 * 30 * 24 * 24).reshape(100, 30, 24, 24)
+test.shape
+test_im2col = im2col(test, 2, 2, 2, 0)
+test_im2col.shape
+np.savetxt("im2col_100_30_24_24.csv", test_im2col, delimiter=",")
+test = np.arange(100 * 1 * 28 * 28).reshape(100, 1, 28, 28)
+test_im2col = im2col(test, 5, 5, 1, 0)
+np.savetxt("im2col_100_1_28_28.csv", test_im2col, delimiter=",")
+```
+
+### 위에서 만든 결괏값을 R로 가져와 R에서 작성한 `im2col()`을 검증하기
+
 더미 자료를 만들어서 `im2col()`를 적용한다. 
 
 ```R
