@@ -204,9 +204,10 @@ test.shape
 test_im2col = im2col(test, 2, 2, 2, 0)
 test_im2col.shape
 np.savetxt("im2col_100_30_24_24.csv", test_im2col, delimiter=",")
-test = np.arange(100 * 1 * 28 * 28).reshape(100, 1, 28, 28)
+test = np.arange(100 * 3 * 28 * 28).reshape(100, 3, 28, 28)
+test.shape
 test_im2col = im2col(test, 5, 5, 1, 0)
-np.savetxt("im2col_100_1_28_28.csv", test_im2col, delimiter=",")
+np.savetxt("im2col_100_3_28_28.csv", test_im2col, delimiter=",")
 ```
 
 ### 위에서 만든 결괏값을 R로 가져와 R에서 작성한 `im2col()`을 검증하기
