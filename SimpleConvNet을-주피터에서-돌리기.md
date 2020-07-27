@@ -1,4 +1,34 @@
 ```python
+import numpy as np 
+import tensorflow as tf
+from tensorflow import keras
+import h5py
+```
+
+``` python
+from keras.utils import np_utils
+mnist = keras.datasets.mnist
+(x_train, t_train), (x_test, t_test) = mnist.load_data()
+x_train = x_train.reshape(x_train.shape[0], 1, 28, 28).astype('float64')
+x_test = x_test.reshape(x_test.shape[0], 1, 28, 28).astype('float64')
+x_train, x_test = x_train / 255.0, x_test / 255.0
+x_train_100 = x_train[0:100,:,:,:]
+```
+
+```python
+#import numpy as np
+nb_classes = 6
+data = [[2, 3, 4, 0]]
+
+def indices_to_one_hot(data, nb_classes):
+    """Convert an iterable of indices to one-hot encoded labels."""
+    targets = np.array(data).reshape(-1)
+    return np.eye(nb_classes)[targets]
+
+t_train_100 = indices_to_one_hot(t_train[0:100], 10)
+```
+
+```python
 class SimpleConvNet:
     """単純なConvNet
     conv - relu - pool - affine - relu - affine - softmax
