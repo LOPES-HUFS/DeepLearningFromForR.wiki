@@ -1,3 +1,5 @@
+아래 코드에서 필요한 클래스를 쥬피터에 미리 채워 넣고, `simple_convnet_7.h5`을 폴더에 넣은 다음 돌리면 아래와 같이 돌아간다.
+
 ```python
 import numpy as np 
 import tensorflow as tf
