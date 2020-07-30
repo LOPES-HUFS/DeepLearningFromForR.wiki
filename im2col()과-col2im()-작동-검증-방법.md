@@ -254,5 +254,5 @@ col2im_14400_120_0_0_1_1 <- read.csv("col2im_14400_120_0_0_1_1.csv", header=FALS
 
 같은지 확인하기
 ```R
-all(col2im_14400_120_0_0_1_1) == test_im2col[ , , 1,1])
+all(col2im_14400_120_0_0_1_1) == temp_col2im[ , , 1,1])
 ```
