@@ -34,3 +34,16 @@ for idx, conv_param in enumerate([conv_param_1, conv_param_2, conv_param_3, conv
     params['W8'] = weight_init_scales[7] * np.random.randn(hidden_size, output_size)
     params['b8'] = np.zeros(output_size)
 ```
+
+만든 결과
+
+```python
+>>> params['W1'].shape, params['W2'].shape, params['W3'].shape, params['W4'].shape
+((16, 1, 3, 3), (16, 16, 3, 3), (32, 16, 3, 3), (32, 32, 3, 3))
+>>> params['W5'].shape, params['W6'].shape, params['W7'].shape, params['W8'].shape
+((64, 32, 3, 3), (64, 64, 3, 3), (1024, 50), (50, 10))
+>>> params['b1'].shape, params['b2'].shape, params['b3'].shape, params['b4'].shape
+((16,), (16,), (32,), (32,))
+>>> params['b5'].shape, params['b6'].shape, params['b7'].shape, params['b7'].shape
+((64,), (64,), (50,), (50,))
+```
