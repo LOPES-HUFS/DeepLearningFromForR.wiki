@@ -241,7 +241,7 @@ all(im2col_100_30_24_24 == test_im2col)
 test <- c(0:((14400 * 120)-1))
 test <- array(test ,c(120, 14400))
 test <- t(test)
-temp_col2im <- col2im(test, (24, 24, 30, 100), 2, 2, 2, 0)
+temp_col2im <- col2im(test, c(24, 24, 30, 100), 2, 2, 2, 0)
 ```
 
 파이썬에서 저장한 결괏값을 가져온다. `csv`포멧으로는 2차원 이상 처리 하기 어렵기 때문에 첫번째 2차원만 입력했다. 
