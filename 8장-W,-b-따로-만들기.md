@@ -20,7 +20,7 @@ weight_init_scales = np.sqrt(2.0 / pre_node_nums)  # ReLUを使う場合に推�
 ```python
 params = {}
 pre_channel_num = input_dim[0]
-``
+```
 
 본격적으로 만드는 코드
 
