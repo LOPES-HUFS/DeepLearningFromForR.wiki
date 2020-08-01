@@ -1,4 +1,4 @@
-줄리아로 구현한 SimpleConvNet의 손실 함수값을 그래프로 그려 봤습니다.
+줄리아로 구현한 SimpleConvNet의 손실 함수값을 그래프로 그려 봤습니다. 6 epoch이니 3600번 실행했고, loss 값은 학습시킨 배치 100으로 뽑은 값으로 구했습니다. 
 
 ![1 에폭을 학습한 후 정확도](https://github.com/LOPES-HUFS/DeepLearningFromForR/blob/master/images/simpleNet_Loss.png?raw=true)
 
