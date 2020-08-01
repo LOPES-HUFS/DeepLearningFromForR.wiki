@@ -44,6 +44,6 @@ for idx, conv_param in enumerate([conv_param_1, conv_param_2, conv_param_3, conv
 ((64, 32, 3, 3), (64, 64, 3, 3), (1024, 50), (50, 10))
 >>> params['b1'].shape, params['b2'].shape, params['b3'].shape, params['b4'].shape
 ((16,), (16,), (32,), (32,))
->>> params['b5'].shape, params['b6'].shape, params['b7'].shape, params['b7'].shape
-((64,), (64,), (50,), (50,))
+>>> params['b5'].shape, params['b6'].shape, params['b7'].shape, params['b8'].shape
+((64,), (64,), (50,), (10,))
 ```
