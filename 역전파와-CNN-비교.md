@@ -2,7 +2,7 @@
 
 ## CNN 모델 소개
 
-이제 모델에 손글씨 데이터를 학습시켜 봅시다. 이번에는 CNN(Convolution Neural Network) 모델을 이용하여 학습 해보겠습니다. CNN 모델은 이미지 인식이나 음성 인식 등 다양한 분야에서 사용됩니다. 기존의 모델의 경우 데이터를 2차원으로 변형하여 형상을 무시했지만, CNN 모델은 데이터가 지닌 3차원 형상을 유지하기 때문에 데이터에 담겨 있는 공간적 정보를 인식할 수 있습니다.
+이제 모델에 손글씨 데이터를 학습시켜 봅시다. CNN(Convolution Neural Network) 모델을 이용하여 학습 해보겠습니다. CNN 모델은 이미지 인식이나 음성 인식 등 다양한 분야에서 사용됩니다. 
 
 ```{R}
 
@@ -62,23 +62,19 @@ model.train <- function(train_x,train_t, test_x, test_t, batch_size, epoch, opti
 init(tensor=TRUE)
 pool_params <- list(pool_h=2, pool_w=2, stride=2, pad=0)
 
-model_temp <- model.train(train_x = x_train_normalize,train_t = t_train_onehotlabel,batch_size = 100,epoch = 1,optimizer_name = "adam",TRUE)
+model_temp <- model.train(train_x = x_train_normalize,train_t = t_train_onehotlabel,batch_size = 100,epoch = 20,optimizer_name = "adam",TRUE)
 
 ```
 
-모델 학습 과정은 1에폭 당 약 20분 정도가 소요됩니다. 또한, 학습이 진행되는 동안 손실함수의 값이 변동되는 것을 출력으로 볼 수 있습니다. 여기서 20에폭을 실행하기에는 너무 오랜 시간이 걸리므로 미리 학습이 진행된 가중치 파라미터를 가져옵니다.
-
-```{R}
-str(model_temp)
-```
-
-가져온 가중치와 파라미터를 이용해 모델의 성능을 테스트 해봅시다.
+모델 학습 과정은 1에폭 당 약 20분 정도가 소요되므로 20에폭은 시간이 좀 오래 걸립니다. 만약 1에폭만 돌리고 싶으신 분들은 에폭 횟수를 1로 바꾸면 됩니다. 또한, 학습이 진행되는 동안 손실함수의 값이 변동되는 것을 출력으로 볼 수 있습니다. 
 
 ```{R}
 model.evaluate(model.forward, network, x_test_normalize, t_test_onehotlabel)
 ```
 
-## 기존 역전파 모델과 CNN 모델 비교
+20에폭 돌렸을 때 모델의 평가를 해봅시다. 위의 모델 평가 함수를 돌리면 약 98% 정도 정확성을 보입니다.  
+
+## 이전의 역전파 모델과 CNN 모델 비교
 
 1에폭으로는 CNN 모델의 성능을 제대로 확인할 수 없습니다. 그렇기 때문에 약 20에폭 정도를 돌린 결과를 통해 비교해 보도록 하겠습니다. CNN 모델의 경우 역전파 모델 보다 시간이 오래 걸리기 때문에 미리 준비한 자료를 읽어와 각 모델의 성능을 비교해 보겠습니다.
 
