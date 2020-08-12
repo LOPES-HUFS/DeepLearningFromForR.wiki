@@ -119,13 +119,13 @@ model.evaluate(model.forward, network, x_test_normalize, t_test_onehotlabel)
 
 ## 이층 신경망 모델과 CNN 모델 비교 - 그래프로 대체
 
-CNN 모델의 성능을 이층 신경망 모델과 비교해봅시다. 먼저 그래프를 통해 로스 값 차이부터 살펴봅시다.  
+CNN 모델의 성능을 이층 신경망 모델과 비교해봅시다. 먼저 그래프를 통해 로스 값 차이부터 살펴봅시다.
 
-[손실값 비교](https://github.com/LOPES-HUFS/DeepLearningFromForR/files/5061586/Rplot.pdf)
+![손실값 비교](https://user-images.githubusercontent.com/19144813/89998123-17dab300-dcc8-11ea-82b1-262e47c89e7f.png)
 
 그림에서 검은색이 CNN 모델의 손실 값이고 빨간색이 이층 신경망 모델의 손실값입니다. 그림을 보면 CNN 모델의 손실값이 더 낮은 위치에 분포해 있다는 것을 확인할 수 있습니다.
 
-[정확도 비교](https://github.com/LOPES-HUFS/DeepLearningFromForR/files/5061661/default.pdf)
+![정확도 비교](https://user-images.githubusercontent.com/19144813/89998175-27f29280-dcc8-11ea-9a26-8db674198402.png)
 
 그림에는 3가지 선이 있습니다. 검은색 선이 CNN 모델의 정확도이며, 빨간색 선이 경이층 신경망 모델의 정확도이고 파란색 직선이 기준 값이 되는 98% 선입니다. 그림에서 보면 검은색 선이 빨간색보다 높이 위치한 것을 확인할 수 있습니다. 또한, 검은색 선이 파란색의 기준점 98%와 거의 겹치는 것도 확인할 수 있습니다.
 
