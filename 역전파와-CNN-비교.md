@@ -18,8 +18,8 @@ init <- function(tensor=FALSE){
   x_train_normalize <<- mnist_data$x_train 
   x_test_normalize <<- mnist_data$x_test
   #정답 레이블
-  t_train_onehotlabel <<- making_one_hot_label(mnist_data$t_train,60000, 10)
-  t_test_onehotlabel <<- making_one_hot_label(mnist_data$t_test,10000, 10)
+  t_train_onehotlabel <<- making_one_hot_label(mnist_data$t_train, 60000, 10)
+  t_test_onehotlabel <<- making_one_hot_label(mnist_data$t_test, 10000, 10)
 }
 
 ```
@@ -108,7 +108,7 @@ model_temp <- model.train(train_x = x_train_normalize,train_t = t_train_onehotla
 
 ```
 
-모델 학습 과정은 1에폭 당 약 20분의 시간이 걸립니다. 또한, 학습이 진행되는 동안 손실함수의 값이 변동되는 것을 출력으로 볼 수 있습니다. 참고로 위 코드에서와 같이 20에폭을 실행할 경우 약 6~7시간이라는 오랜 시간이 걸립니다. 따라서 오랜 시간이 걸리는 것을 원하지 않는 분들은 epoch 파라미터의 숫자 20을 1로 바꾸어 주면 더 짧은 시간이 소요됩니다.
+모델 학습 과정은 1에폭 당 약 20분의 시간이 걸립니다. 또한, 학습이 진행되는 동안 실시간으로 변화하는 손실 값을 볼 수 있습니다. 참고로 위 코드에서와 같이 20에폭을 실행할 경우 약 6~7시간이라는 오랜 시간이 걸립니다. 따라서 오랜 시간이 걸리는 것을 원하지 않는 분들은 epoch 파라미터의 숫자 20을 1로 바꾸어 주면 더 짧은 시간이 소요됩니다.
 
 ```{R}
 model.evaluate(model.forward, model_temp$network, x_test_normalize, t_test_onehotlabel)
